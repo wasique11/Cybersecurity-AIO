@@ -1,0 +1,617 @@
+/* Toggles */
+.stage-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--card);
+}
+.seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dot.coral {
+  background: var(--coral-3);
+  border: 1.5px solid var(--coral);
+}
+.dot.teal {
+  background: var(--teal-3);
+  border: 1.5px solid var(--teal);
+}
+
+/* Platforms */
+.platform .pl-t {
+  fill: var(--sheet);
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+.platform .pl-l {
+  fill: var(--paper-2);
+  stroke: var(--rule-strong);
+  stroke-width: 1.2;
+}
+.platform .pl-r {
+  fill: var(--rule);
+  stroke: var(--rule-strong);
+  stroke-width: 1.2;
+}
+.platform.is-untrusted .pl-t {
+  fill: var(--coral-1);
+  stroke: var(--coral-3);
+}
+.platform.is-untrusted .pl-l {
+  fill: var(--coral-2);
+}
+.platform.is-untrusted .pl-r {
+  fill: var(--coral-3);
+}
+.pl-hatch {
+  fill: url(#iso-hatch);
+  pointer-events: none;
+}
+.zone-label {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ink-3);
+}
+.zone-label.is-untrusted {
+  fill: var(--coral);
+}
+.boundary line {
+  stroke: var(--coral);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+/* Objects */
+.obj {
+  transition: opacity 0.4s var(--ease);
+}
+.obj.is-dim,
+.chip.is-dim {
+  opacity: 0.55;
+}
+.obj.is-control {
+  animation: rise 0.5s var(--ease) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+:root[data-motion='reduce'] .obj.is-control {
+  animation: none;
+}
+.prism polygon,
+.cyl path,
+.cyl ellipse {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.tone-sand .f-t { fill: var(--sand-1); }
+.tone-sand .f-l { fill: var(--sand-2); }
+.tone-sand .f-r { fill: var(--sand-3); }
+.tone-blue .f-t { fill: var(--blue-1); }
+.tone-blue .f-l { fill: var(--blue-2); }
+.tone-blue .f-r { fill: var(--blue-3); }
+.tone-teal .f-t { fill: var(--teal-1); }
+.tone-teal .f-l { fill: var(--teal-2); }
+.tone-teal .f-r { fill: var(--teal-3); }
+.tone-coral .f-t { fill: var(--coral-1); }
+.tone-coral .f-l { fill: var(--coral-2); }
+.tone-coral .f-r { fill: var(--coral-3); }
+.tone-amber .f-t { fill: var(--amber-1); }
+.tone-amber .f-l { fill: var(--amber-2); }
+.tone-amber .f-r { fill: var(--amber-3); }
+.tone-lilac .f-t { fill: var(--lilac-1); }
+.tone-lilac .f-l { fill: var(--lilac-2); }
+.tone-lilac .f-r { fill: var(--lilac-3); }
+.tone-slate .f-t { fill: var(--slate-1); }
+.tone-slate .f-l { fill: var(--slate-2); }
+.tone-slate .f-r { fill: var(--slate-3); }
+.f-hole {
+  fill: var(--slate-3);
+}
+.disc {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.disc.tone-teal { fill: var(--teal-2); }
+.disc.tone-coral { fill: var(--coral-2); }
+.disc.tone-amber { fill: var(--amber-2); }
+.disc.tone-blue { fill: var(--blue-1); }
+.skin {
+  fill: var(--skin);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.hood {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.hood.tone-coral {
+  fill: var(--coral-3);
+}
+.ink-line {
+  stroke: var(--edge);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.bezel {
+  fill: var(--slate-2);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.glass {
+  fill: var(--glass);
+}
+.glass-line {
+  stroke: var(--glass-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.led {
+  fill: var(--teal-3);
+  stroke: var(--edge);
+  stroke-width: 0.8;
+}
+.cloud {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.key circle,
+.key path {
+  fill: var(--amber-2);
+  stroke: var(--edge);
+  stroke-width: 1.6;
+}
+.key path {
+  fill: none;
+}
+.shield {
+  fill: var(--teal-2);
+  stroke: var(--edge);
+  stroke-width: 1.6;
+}
+.shield-mark {
+  stroke: var(--teal);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gear circle,
+.gear rect {
+  fill: var(--lilac-2);
+  stroke: var(--edge);
+  stroke-width: 1.4;
+}
+.steam {
+  fill: var(--card);
+  stroke: var(--rule-strong);
+}
+.door-panel {
+  fill: var(--sand-2);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.wave {
+  stroke: var(--teal);
+}
+
+/* Node state */
+.ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+}
+.obj.is-focus .ring {
+  stroke: var(--blue-3);
+  stroke-dasharray: 5 5;
+}
+.obj.bad .ring {
+  stroke: var(--coral);
+  stroke-dasharray: none;
+  fill: var(--untrusted-hatch);
+}
+.obj.good .ring {
+  stroke: var(--teal);
+  stroke-dasharray: none;
+  fill: color-mix(in srgb, var(--teal) 10%, transparent);
+}
+.badge circle {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.badge path {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge.bad circle {
+  fill: var(--coral);
+}
+.badge.good circle {
+  fill: var(--teal);
+}
+:root[data-theme='dark'] .badge path {
+  stroke: #0d1216;
+}
+
+/* Label chips */
+.chip rect {
+  fill: var(--card);
+  stroke: var(--edge);
+  stroke-width: 1.3;
+}
+.chip text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.chip-glyph {
+  color: var(--ink-2);
+}
+
+/* Routes and packets */
+.route {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke: var(--rule-strong);
+}
+.route-done {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.route-g.normal .route-done {
+  stroke: var(--blue);
+}
+.route-g.hostile .route-done {
+  stroke: var(--coral);
+}
+.route-g.safe .route-done {
+  stroke: var(--teal);
+}
+.ping {
+  fill: none;
+  stroke-width: 2.5;
+}
+.ping.normal {
+  stroke: var(--blue);
+}
+.ping.hostile {
+  stroke: var(--coral);
+}
+.ping.safe {
+  stroke: var(--teal);
+}
+.pkt-trail {
+  stroke: none;
+}
+.packet.normal .pkt-trail {
+  fill: var(--blue);
+}
+.packet.hostile .pkt-trail {
+  fill: var(--coral);
+}
+.packet.safe .pkt-trail {
+  fill: var(--teal);
+}
+.packet rect {
+  stroke: var(--edge);
+  stroke-width: 1.4;
+}
+.packet.normal rect {
+  fill: var(--blue-1);
+}
+.packet.hostile rect {
+  fill: var(--coral-1);
+}
+.packet.safe rect {
+  fill: var(--teal-1);
+}
+.packet text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.packet .env rect {
+  fill: var(--card);
+  stroke: var(--edge);
+  stroke-width: 1.2;
+}
+.packet .env path {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.2;
+}
+.pkt-dot {
+  stroke: var(--edge);
+  stroke-width: 1.4;
+}
+.packet.normal .pkt-dot {
+  fill: var(--blue);
+}
+.packet.hostile .pkt-dot {
+  fill: var(--coral);
+}
+.packet.safe .pkt-dot {
+  fill: var(--teal);
+}
+.pkt-stem {
+  stroke: var(--edge);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.blocked circle {
+  fill: var(--teal);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.blocked path {
+  stroke: var(--card);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Sequence view */
+.lane-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.lane {
+  stroke: var(--rule-strong);
+  stroke-dasharray: 3 5;
+}
+.seq-step {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+.seq-row.future {
+  opacity: 0.22;
+}
+.seq-row.past {
+  opacity: 0.65;
+}
+.seq-arrow {
+  stroke-width: 2;
+}
+.seq-arrow.normal {
+  stroke: var(--blue);
+}
+.seq-arrow.hostile {
+  stroke: var(--coral);
+}
+.seq-arrow.safe {
+  stroke: var(--teal);
+}
+.mk.normal {
+  fill: var(--blue);
+}
+.mk.hostile {
+  fill: var(--coral);
+}
+.mk.safe {
+  fill: var(--teal);
+}
+.seq-x {
+  stroke: var(--teal);
+  stroke-width: 2.4;
+}
+.seq-label,
+.seq-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+/* Stage footer */
+.stage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lg {
+  width: 14px;
+  height: 10px;
+  border: 1.4px solid var(--edge);
+  border-radius: 3px;
+}
+.lg.pkt-normal {
+  background: var(--blue-1);
+}
+.lg.pkt-hostile {
+  background: var(--coral-1);
+}
+.lg.pkt-safe {
+  background: var(--teal-1);
+}
+.lg.obs {
+  background: var(--amber-1);
+}
+.lg.zone-untrusted {
+  background: repeating-linear-gradient(120deg, var(--coral-1) 0 3px, var(--coral-2) 3px 6px);
+}
+.mini-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.speed select {
+  height: 40px;
+  padding: 0 8px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+/* Event log */
+.log-card {
+  padding: 12px 0 0;
+  background: var(--card);
+  overflow: hidden;
+}
+.log-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 18px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.log-head h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.legend.small {
+  font-size: 0.7rem;
+}
+.log-scroll {
+  max-height: 220px;
+  overflow: auto;
+}
+.log-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+.log-scroll th {
+  position: sticky;
+  top: 0;
+  padding: 8px 12px;
+  background: var(--sheet);
+  color: var(--ink-3);
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--rule);
+}
+.log-scroll td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+}
+.log-scroll td.what {
+  min-width: 240px;
+}
+.log-scroll tr.is-new td {
+  background: color-mix(in srgb, var(--blue-1) 60%, transparent);
+}
+.log-scroll tr.is-new.hostile td {
+  background: color-mix(in srgb, var(--coral-1) 70%, transparent);
+}
+.log-scroll tr.is-new.safe td {
+  background: color-mix(in srgb, var(--teal-1) 70%, transparent);
+}
+.log-scroll tr.is-new.obs td {
+  background: color-mix(in srgb, var(--amber-1) 80%, transparent);
+}
+.no {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.3px solid var(--edge);
+  border-radius: 50%;
+  font-weight: 600;
+}
+.no.normal {
+  background: var(--blue-1);
+}
+.no.hostile {
+  background: var(--coral-1);
+}
+.no.safe {
+  background: var(--teal-1);
+}
+.no.obs {
+  background: var(--amber-1);
+}
+
+/* Transcript */
+.transcript {
+  padding: 10px 18px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.transcript summary {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: pointer;
+}
+.transcript h4 {
+  margin: 12px 0 4px;
+  font-size: var(--fs-sm);
+}
