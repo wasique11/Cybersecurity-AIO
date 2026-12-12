@@ -1,0 +1,165 @@
+/*
+ * Cybersecurity-AIO design tokens: "Calm focus".
+ *
+ * The palette is chosen for sustained attention. It uses a soft sage paper
+ * instead of bright white to cut glare, and low-saturation, cool-leaning
+ * accents that never compete with the text. Body text stays at high contrast.
+ * Each accent has one fixed meaning, used the same way on every page:
+ *   coral  = attacker activity and failure  (muted terracotta, not alarm red)
+ *   teal   = controls, safe and defended outcomes
+ *   amber  = what a defender can observe
+ *   blue   = ordinary requests and data
+ *   lilac  = AI models and services
+ * There are no gradients, glows, or animated backgrounds.
+ */
+:root {
+  color-scheme: light;
+
+  --paper: #efeee6;
+  --paper-2: #f3f2eb;
+  --sheet: #f7f6f0;
+  --card: #f5f4ed;
+  --card-hi: #fbfaf5;
+  --edge: #3a3a34;
+  --ink: #1c1d1a;
+  --ink-2: #33342f;
+  --ink-3: #5d5e56;
+  --rule: #dad8cb;
+  --rule-soft: #e5e3d8;
+  --rule-strong: #bfbcad;
+  --grid: rgba(58, 58, 52, 0.075);
+  --accent: #c5e4d0;
+  --accent-2: #a9d6b9;
+  --accent-ink: #1f5136;
+  --drop: #1c1d1a;
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 0 rgba(60, 58, 40, 0.06), 0 10px 22px -16px rgba(60, 58, 40, 0.35);
+
+  --coral: #a3472f;
+  --coral-1: #f3e0d8;
+  --coral-2: #e7c0b0;
+  --coral-3: #d39d88;
+  --teal: #1d6c64;
+  --teal-1: #d4ebe5;
+  --teal-2: #b2d8ce;
+  --teal-3: #8cc2b5;
+  --amber: #7a5a0c;
+  --amber-1: #f2e8c8;
+  --amber-2: #e5d39c;
+  --amber-3: #d1b971;
+  --blue: #2c5392;
+  --blue-1: #dbe4f3;
+  --blue-2: #bccde9;
+  --blue-3: #98b0da;
+  --lilac: #57478f;
+  --lilac-1: #e5e0f2;
+  --lilac-2: #cfc6e8;
+  --lilac-3: #b4a8d8;
+  --sand-1: #ecebe4;
+  --sand-2: #d9d7cc;
+  --sand-3: #c2bfb1;
+  --slate-1: #dfe4e8;
+  --slate-2: #c4ccd3;
+  --slate-3: #a5afb9;
+  --glass: #22303c;
+  --glass-line: #7fb8ad;
+  --skin: #e8c9a8;
+
+  /* Legacy aliases used by older components */
+  --attack: var(--coral);
+  --attack-ink: var(--coral);
+  --attack-soft: var(--coral-1);
+  --defend: var(--teal);
+  --defend-ink: var(--teal);
+  --defend-soft: var(--teal-1);
+  --observe: var(--amber);
+  --observe-soft: var(--amber-1);
+  --untrusted-hatch: rgba(163, 71, 47, 0.08);
+
+  --focus: #2350d8;
+
+  --font-display: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.45rem;
+  --fs-2xl: 1.8rem;
+  --fs-3xl: clamp(1.6rem, 3vw, 2.2rem);
+  --fs-hero: clamp(2rem, 5vw, 3.4rem);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  --radius: 9px;
+  --radius-lg: 12px;
+  --measure: 68ch;
+  --pop: 1.5px 2.5px 0 var(--drop);
+  --shadow: 0 1px 0 rgba(23, 33, 43, 0.05), 0 10px 24px -18px rgba(23, 33, 43, 0.35);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #10171e;
+  --paper-2: #131b23;
+  --sheet: #151d26;
+  --card: #17202a;
+  --card-hi: #1b2530;
+  --accent: #2c4a3a;
+  --accent-2: #36594a;
+  --accent-ink: #bfe8cf;
+  --drop: #04070a;
+  --card-shadow: inset 0 1px 0 rgba(226, 236, 255, 0.03), 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 26px -18px rgba(0, 0, 0, 0.8);
+  --edge: #9fb0bf;
+  --ink: #e3e9ee;
+  --ink-2: #c3ccd5;
+  --ink-3: #98a6b3;
+  --rule: #26313b;
+  --rule-soft: #1f2831;
+  --rule-strong: #3b4856;
+  --grid: rgba(159, 176, 191, 0.07);
+
+  --coral: #e39c84;
+  --coral-1: #3a2620;
+  --coral-2: #4d3027;
+  --coral-3: #61392d;
+  --teal: #7ccbbd;
+  --teal-1: #173430;
+  --teal-2: #1d433d;
+  --teal-3: #24544c;
+  --amber: #d8b660;
+  --amber-1: #33291a;
+  --amber-2: #43361f;
+  --amber-3: #554426;
+  --blue: #96b3e8;
+  --blue-1: #1b2740;
+  --blue-2: #22314f;
+  --blue-3: #2b3c60;
+  --lilac: #b8abea;
+  --lilac-1: #241f38;
+  --lilac-2: #2d2747;
+  --lilac-3: #383057;
+  --sand-1: #262b31;
+  --sand-2: #2e343b;
+  --sand-3: #383f47;
+  --slate-1: #222a33;
+  --slate-2: #2b3540;
+  --slate-3: #36424e;
+  --glass: #0c1218;
+  --glass-line: #5fa79a;
+  --skin: #c9a585;
+  --untrusted-hatch: rgba(227, 156, 132, 0.1);
+  --focus: #8fb0ff;
+  --pop: 1.5px 2.5px 0 var(--drop);
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 26px -18px rgba(0, 0, 0, 0.8);
+}
